@@ -1,0 +1,30 @@
+name: smm-video
+on:
+  push:
+    paths: ['projects/smm/**', '.github/workflows/smm-video.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm install && npx playwright-core install --with-deps chromium && pip install edge-tts
+      - run: sed -i 's/DEFAULT_VOICES = {/DEFAULT_VOICES = {\n    "uz"\x3a "uz-UZ-MadinaNeural",/' core/audio/tts_align.py
+      - run: mkdir -p out && node core/build-film.mjs projects/smm/index.html --aspect 9:16 --fps 30 --out out/smm.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smm-video
+          path: out/smm.mp4
+      - run: gh release create "smm-${{ github.run_number }}" out/smm.mp4 --title "SMM video" --notes "15s 9x16"
+        env:
+          GH_TOKEN: ${{ github.token }}
