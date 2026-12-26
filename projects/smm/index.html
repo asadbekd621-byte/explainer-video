@@ -3,26 +3,26 @@ import { ExplainerStage } from "/core/runtime/stage.js";
 import { clamp, spring } from "/core/runtime/motion.js";
 import { drawStyledCaptions, drawCutTransition } from "/core/runtime/cinema.js";
 const CAPTIONS=[
-{start:0.1,end:3.6,text:"Sahifangizga post qo'yasiz, lekin mijoz yozmayaptimi?"},
-{start:3.6,end:7.4,text:"Muammo ko'pincha rejasiz kontentda."},
-{start:7.4,end:11.4,text:"Men reja, dizayn va reklamani o'z zimmamga olaman."},
-{start:11.4,end:15,text:"SMM xizmati uchun hoziroq Direct'ga yozing."}];
-const S=[["#111114","#FFFFFF","#FF5A5F",["POST BOR.","MIJOZ YO'Q?"]],
-["#FFF4E0","#141414","#E8590C",["SABAB:","REJA YO'Q"]],
-["#1D4ED8","#FFFFFF","#BEF264",["REJA","DIZAYN","REKLAMA"]],
+{start:0.1,end:3.4,text:"Biznesingizga mijoz kerakmi?"},
+{start:3.4,end:7.4,text:"Davletov Asadbek, eng zo'r SMM xizmati."},
+{start:7.4,end:11.4,text:"Kontent reja, dizayn va target reklama."},
+{start:11.4,end:15,text:"Hoziroq Direct'ga yozing."}];
+const S=[["#111114","#FFFFFF","#FF5A5F",["MIJOZ","KERAKMI?"]],
+["#FFF4E0","#141414","#E8590C",["DAVLETOV","ASADBEK","ENG ZO'R SMM"]],
+["#1D4ED8","#FFFFFF","#BEF264",["REJA","DIZAYN","TARGET"]],
 ["#BEF264","#0B0B0B","#1D4ED8",["DIRECT'GA","YOZING"]]];
 const stage=new ExplainerStage({id:"smm",title:"SMM xizmati",duration:15,fps:30,bg:S[0][0],captions:CAPTIONS,
-events:[{t:0.1,sfx:"pop"},{t:3.6,sfx:"whoosh"},{t:7.4,sfx:"whoosh"},{t:11.4,sfx:"chime"}]});
+events:[{t:0.1,sfx:"pop"},{t:3.4,sfx:"whoosh"},{t:7.4,sfx:"whoosh"},{t:11.4,sfx:"chime"}]});
 stage.meta.narration=CAPTIONS.map(c=>c.text).join(" "); stage.meta.lang="uz";
 stage.start((t)=>{
- const i=t<3.6?0:t<7.4?1:t<11.4?2:3, local=t-[0,3.6,7.4,11.4][i];
+ const i=t<3.4?0:t<7.4?1:t<11.4?2:3, local=t-[0,3.4,7.4,11.4][i];
  const [bg,fg,ac,lines]=S[i], ctx=stage.ctx, W=stage.W, H=stage.H, safe=stage.safe;
  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
  ctx.fillStyle=ac; ctx.globalAlpha=0.18; ctx.beginPath(); ctx.arc(W*0.85,H*0.18,260+40*Math.sin(t*1.5),0,7); ctx.fill(); ctx.globalAlpha=1;
  const gap=lines.length>2?190:210, y0=H*0.44-(lines.length-1)*gap/2;
  lines.forEach((l,k)=>{ const s=clamp(spring(Math.max(0,local-k*0.25)*2,{stiffness:200,damping:18}),0,1.04);
-  stage.drawText(l,W/2,y0+k*gap+(1-s)*60,{size:150,weight:900,align:"center",color:k===lines.length-1?ac:fg,alpha:clamp(s,0,1),maxWidth:safe.w-40,role:"headline"}); });
+  stage.drawText(l,W/2,y0+k*gap+(1-s)*60,{size:(l.length>9?112:150),weight:900,align:"center",color:k===lines.length-1?ac:fg,alpha:clamp(s,0,1),maxWidth:safe.w-40,role:"headline"}); });
  drawStyledCaptions(stage,t,CAPTIONS,"kinetic_pop",{y:safe.bottom-60,size:42,color:"#FFFFFF",accent:"#000000",activeText:"#FFFFFF"});
- drawCutTransition(stage,t,[3.6,7.4,11.4],"shutter",{color:"#000000",secondary:"#BEF264",window:0.18});
+ drawCutTransition(stage,t,[3.4,7.4,11.4],"shutter",{color:"#000000",secondary:"#BEF264",window:0.18});
 });
 </script></body></html>
